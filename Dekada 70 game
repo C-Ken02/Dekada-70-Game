@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="tl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dekada ’70: Ang Hatinggabi</title>
+<style>
+:root{--bg:#0d0b0a;--fg:#f1e8d8;--mut:#9a8f7e;--acc:#e0a63a;--red:#c8442f;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:Georgia,"Times New Roman",serif;overflow:hidden}
+#game{position:relative;height:100%;max-width:960px;margin:0 auto;display:flex;flex-direction:column}
+#stage{flex:1;position:relative;overflow:hidden;transition:background 1.2s}
+#stage::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.75));pointer-events:none}
+.s0{background:linear-gradient(#1a1a2e,#0d0b0a)}.s1{background:linear-gradient(#3b2a14,#120c06)}
+.s2{background:linear-gradient(#1f2a2a,#080b0b)}.s3{background:linear-gradient(#2a1a2e,#0c080d)}.s4{background:linear-gradient(#2e1414,#0a0505)}
+#place{position:absolute;top:14px;left:16px;font:12px/1 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);z-index:2}
+#chap{position:absolute;top:14px;right:16px;font:12px/1 system-ui,sans-serif;color:var(--mut);z-index:2}
+#sil{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:140px;height:260px;background:#000;border-radius:70px 70px 0 0;opacity:.55;transition:left .5s}
+#sil::before{content:"";position:absolute;top:-52px;left:30px;width:80px;height:80px;border-radius:50%;background:#000}
+#note{position:absolute;top:44px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.7);border:1px solid var(--acc);color:var(--acc);padding:6px 14px;font:13px system-ui,sans-serif;border-radius:3px;opacity:0;transition:opacity .4s;z-index:3;text-align:center}
+#note.on{opacity:1}
+#box{padding:14px 18px 18px;background:#000;min-height:210px;display:flex;flex-direction:column;justify-content:flex-end}
+#spk{font:700 13px system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--acc);margin-bottom:6px;min-height:15px}
+#txt{font-size:clamp(17px,2.6vw,22px);line-height:1.45;min-height:3.2em;cursor:pointer}
+#hint{font:12px system-ui,sans-serif;color:var(--mut);text-align:right;margin-top:6px;min-height:14px}
+#ch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+#ch button,.btn{background:#17130f;color:var(--fg);border:1px solid #4a3f30;border-radius:4px;padding:11px 12px;font:15px/1.3 Georgia,serif;text-align:left;cursor:pointer;transition:.15s}
+#ch button:hover,.btn:hover{border-color:var(--acc);background:#251d12}
+#ch button:disabled{opacity:.35;cursor:default}
+#ch button.pick{border-color:var(--acc);background:#3a2a10;opacity:1}
+#bar{height:5px;background:#2a231b;margin-top:10px;border-radius:3px;overflow:hidden;display:none}
+#fill{height:100%;width:100%;background:var(--acc);transform-origin:left}
+#bar.hot #fill{background:var(--red);animation:p .5s infinite alternate}
+@keyframes p{to{opacity:.45}}
+#cover{position:absolute;inset:0;z-index:5;overflow-y:auto;background:rgba(5,4,3,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px}
+#cover h1{font-size:clamp(30px,6vw,54px);margin:0;letter-spacing:.04em}
+#cover p{max-width:520px;color:var(--mut);line-height:1.5;margin:0}
+#cover .big{font:12px system-ui,sans-serif;letter-spacing:.3em;color:var(--acc)}
+.btn{text-align:center;padding:12px 28px;font-size:16px}
+.meter{width:100%;max-width:340px;text-align:left;font:13px system-ui,sans-serif;color:var(--mut)}
+.meter div.t{height:6px;background:#2a231b;border-radius:3px;margin:4px 0 10px}.meter div.t i{display:block;height:100%;background:var(--acc);border-radius:3px}
+#cast{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,4vw,40px);z-index:1}
+.fg{opacity:.3;transition:.3s;text-align:center}.fg.on{opacity:1;transform:translateY(-6px)}
+.fg svg{height:clamp(140px,30vh,240px);fill:#000;stroke:var(--c);stroke-width:2;display:block;margin:0 auto}
+.fg span{display:block;font:11px system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--c);margin:4px 0 8px}
+.s5{background:linear-gradient(#161616,#000)}.fg.ghost{opacity:.75}.fg.ghost svg{stroke-dasharray:4 3}
+@media(max-width:560px){#ch{grid-template-columns:1fr}}
+</style></head><body>
+<div id="game">
+<div id="stage" class="s0"><div id="place"></div><div id="chap"></div><div id="note"></div><div id="cast"></div>
+<div id="cover"><div class="big">ISANG INTERAKTIBONG KUWENTO</div><h1>Ang Hatinggabi</h1>
+<p>Hango sa Kabanata 25 ng <i>Dekada ’70</i> ni Lualhati Bautista. Ikaw si Amanda. May sampung segundo ang bawat pasya. Kapag naubos ang oras, katahimikan ang sagot mo. Pero tandaan: may mga pasyang huli na bago pa dumating ang pagpipilian.</p>
+<p style="font-size:13px">Pindutin ang teksto para sumulong. Tatandaan ng pamilya ang iyong mga pasya.</p>
+<button class="btn" id="start">Simulan</button></div></div>
+<div id="box"><div id="spk"></div><div id="txt"></div><div id="hint"></div><div id="ch"></div><div id="bar"><div id="fill"></div></div></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const TIME=10000;
+// fx: u=pagkakaisa, j=katarungan, c=pagpipigil
+const S=[
+{bg:0,cast:["Amanda","Em"],place:"Bahay ng mga Bartolome · Hatinggabi",pos:"50%",
+lines:[["","Lampas hatinggabi. Nasa library si Julian, nagbabasa sa dilim ng lampara."],["","Bumukas ang pinto. Si Em, basa ng pawis, hindi makatingin."],["Em","Ma… kailangan ko pong sabihin kay Papa. Ngayon na."],["Amanda","(May kumirot sa dibdib mo. Alam mo na, bago pa man siya magsalita.)"]],
+prompt:"Paano mo sasabihin kay Julian?",
+ch:[{t:"Hawakan ang kamay ni Em at sabay silang pumasok.",fx:{u:2},rem:"Hindi nag-iisa si Em.",r:["Em","Salamat po, Ma. Hindi ko kayang mag-isa."]},
+{t:"Ako na ang magsasalita. Pumasok ka muna.",fx:{c:1,u:1},rem:"Inako mo ang bigat.",r:["Em","Opo… sige po."]},
+{t:"“Em, sabihin mo nang diretso. Huwag nang paligoy.”",fx:{j:1},rem:"Pinili mo ang katotohanan.",r:["Em","Wala na po si Jason, Ma."]},
+{t:"Pigilan si Em at hintayin ang umaga.",fx:{c:2,u:-1},rem:"Ipinagpaliban mo ang masakit.",r:["Em","Hindi po puwede, Ma. Hindi na po makapaghihintay."]}],
+to:{fx:{u:-1},rem:"Natahimik ka.",r:["Em","Ma… Ma, nakikinig po ba kayo?"]}},
+{bg:1,cast:["Julian","Em","Amanda"],place:"Library · Kasunod na sandali",pos:"28%",
+lines:[["Julian","Saan ba kayo galing ng ganitong oras? May curfew pa."],["Em","Pa, tinawagan kami ng NBI. Natagpuan na po si Jason."],["Julian","(Tumigas ang kanyang panga. Mahigpit ang hawak sa gilid ng mesa.)"],["Em","Pinahirapan po siya, Pa. Pulis po ang may gawa nito. Alam ko po."],["Julian","Huwag kang magbibintang nang walang ebidensya, Em. Hindi iyan mabuti."]],
+prompt:"Naghahalo ang galit at takot. Ano ang sasabihin mo?",
+ch:[{t:"“May karapatan siyang magalit, Julian.”",fx:{j:2,u:1,c:-1},rem:"Kinampihan mo ang anak.",r:["Julian","Alam ko. Pero ayokong may masabi sila laban sa atin."]},
+{t:"“Tama si Julian. Kailangan natin ng patunay.”",fx:{c:2,j:-1},rem:"Pinili mo ang pag-iingat.",r:["Em","Pa, Ma, hanggang kailan po tayo mag-iingat?"]},
+{t:"“Tama na. Walang magsisigawan. Nasa atin ang isa’t isa.”",fx:{u:2,c:1},rem:"Pinigil mo ang away.",r:["Julian","…Sige. Pag-usapan natin nang tahimik."]},
+{t:"Yakapin si Julian nang walang sinasabi.",fx:{u:1,c:-1},rem:"Pagmamahal ang pinili mo.",r:["Julian","(Hindi siya kumibo, pero hindi rin siya lumayo.)"]}],
+to:{fx:{u:-2},rem:"Hinayaan mong mag-away ang mag-ama.",r:["Julian","Labas ka muna, Em. Mamaya na tayo mag-usap."]}},
+{bg:2,cast:["Sarhento","Amanda"],place:"Presinto · Ilang oras bago ito",pos:"72%",
+lines:[["","Maliwanag ang bumbilya sa mesa. Binuklat ng sarhento ang makapal na logbook."],["Sarhento","Ma’am, nandito po ang release paper. Pinalaya po namin ang anak ninyo. May pirma po, may petsa."],["Amanda","(Malinaw ang tinta. Malinis ang papel. Masyadong malinis.)"]],
+prompt:"Ano ang gagawin mo sa harap ng mga dokumento?",
+ch:[{t:"Hingin ang kopya ng logbook at release paper.",fx:{j:2},rem:"Kumuha ka ng ebidensya.",r:["Sarhento","Hindi po puwede, Ma’am. Sa korte na lang po."]},
+{t:"“Saan ninyo siya pinalaya? Anong oras? Sino ang kasama?”",fx:{j:2,c:-1},rem:"Tinanong mo sila nang diretso.",r:["Sarhento","Hindi ko po alam, Ma’am. Nakasulat na po ang lahat."]},
+{t:"Huminga nang malalim. Ayokong makagawa ng eksena.",fx:{c:2,j:-1},rem:"Pinigil mo ang sarili.",r:["Sarhento","Salamat po sa pang-unawa, Ma’am."]},
+{t:"Sigawan ang sarhento: “Kayo ang pumatay sa anak ko!”",fx:{j:1,c:-2},rem:"Sumabog ang poot mo.",r:["Sarhento","Ma’am, pakiusap, kumalma po kayo. Nakasulat po ang lahat."]}],
+to:{fx:{j:-1,c:-1},rem:"Hindi ka nakakilos.",r:["Sarhento","Ma’am? May iba pa po ba kayong kailangan?"]}},
+{bg:3,cast:["Jules","Gani","Amanda"],place:"Burol · Kapilya ng bahay",pos:"50%",
+lines:[["","Dumating si Jules, may kasamang dalawang escort. Tahimik ang kanyang mukha, mabigat ang bawat hakbang."],["","Si Gani, nakatayo sa tabi ng kabaong, nanginginig ang mga kamao."],["Gani","Hindi ako mananahimik, Ma. Hindi ko palalampasin ito."],["Jules","(Walang salita. Nakatitig lang sa kapatid.)"]],
+prompt:"Kailangan ka nilang dalawa. Ano ang gagawin mo?",
+ch:[{t:"“Gani, ang galit ay gawing hustisya, hindi paghihiganti.”",fx:{j:2,c:1},rem:"Itinuro mo ang daan ng batas.",r:["Gani","…Hahanap ako ng paraan, Ma. Sa tamang paraan."]},
+{t:"Yakapin ang dalawang anak nang sabay.",fx:{u:2},rem:"Pinagbuklod mo sila.",r:["Jules","(Sa unang pagkakataon, yumuko siya at umiyak.)"]},
+{t:"Hayaan silang magluksa sa sarili nilang paraan.",fx:{c:1,u:-1},rem:"Binigyan mo sila ng espasyo.",r:["Gani","Salamat, Ma. Kailangan ko lang ng oras."]},
+{t:"“Tama ka, Gani. Dapat silang managot.”",fx:{j:2,c:-1},rem:"Sinuportahan mo ang galit niya.",r:["Gani","Hindi ako titigil, Ma."]}],
+to:{fx:{u:-1,c:-1},rem:"Walang nakapagsalita sa inyo.",r:["","Mabigat ang katahimikan. Tanging iyak ng kandila ang naririnig."]}},
+{bg:4,cast:["Julian","Amanda"],place:"Sementeryo · Pagkatapos ng libing",pos:"50%",
+lines:[["","Umalis na ang mga tao. Nagkabasag ang salamin ng bookshelf noong gabing iyon. Dumugo ang kamao ni Julian."],["Julian","(Nakaupo sa lupa. Hindi na magilas. Hindi na mayabang. Isang ama na lamang.)"],["Julian","Amanda… gusto kong maiganti si Jason. Gustong-gusto ko."],["Amanda","(Ngayon mo lang siya nakitang umiyak nang ganito.)"]],
+prompt:"Ito na ang huling sandali ng gabi. Ano ang sasabihin mo?",
+ch:[{t:"Yakapin siya at hayaang umiyak.",fx:{u:3},rem:"Hindi mo siya iniwan.",r:["Julian","Salamat… salamat, Amanda."]},
+{t:"“Hahanapin natin ang hustisya. Sabay tayo, hanggang sa pinakamataas.”",fx:{j:3,u:1},rem:"Nangako kang lalaban.",r:["Julian","Sasamahan kita sa bawat pinto, Amanda."]},
+{t:"“Hindi mo kailangang magpakatatag para sa akin.”",fx:{u:2,c:1},rem:"Pinalaya mo siya sa pagpapanggap.",r:["Julian","Pagod na pagod na ako, Amanda."]},
+{t:"“Ako rin, Julian. Ako rin.”",fx:{u:1,c:-2,j:1},rem:"Inamin mong pareho kayo ng poot.",r:["Julian","Kung ganoon, wala na tayong itatago sa isa’t isa."]}],
+to:{fx:{u:-2,c:-1},rem:"Hindi ka nakasagot.",r:["Julian","(Tumingin siya sa iyo. Hindi na siya naghintay ng sagot.)"]}}
+];
+const COL={Amanda:"#e0a63a",Julian:"#7aa2c8",Em:"#6fbf8e",Gani:"#d46b5a",Jules:"#a98bd0",Sarhento:"#9a9a9a",Jason:"#cfcfcf"};
+const SH={
+Amanda:'<path d="M30 42Q28 16 50 18Q72 16 70 42L74 88L26 88Z"/><circle cx="50" cy="11" r="9"/><circle cx="50" cy="42" r="17"/><path d="M22 200L38 98Q50 88 62 98L78 200Z"/>',
+Julian:'<path d="M33 32Q50 12 67 32L67 38L33 38Z"/><circle cx="50" cy="44" r="19"/><path d="M8 200L14 112Q50 86 86 112L92 200Z"/><path d="M50 98L44 120L50 165L56 120Z" fill="#666" stroke="none"/>',
+Em:'<circle cx="50" cy="44" r="16"/><path d="M33 42Q34 20 54 22Q72 24 67 42Q58 30 44 35Z"/><path d="M24 200L30 114Q50 96 70 114L76 200Z"/>',
+Gani:'<circle cx="50" cy="46" r="17"/><path d="M33 42L35 14L44 32L50 6L56 32L65 14L67 42Z"/><path d="M20 200L26 112Q50 92 74 112L80 200Z"/>',
+Jules:'<circle cx="50" cy="44" r="18"/><path d="M12 200L18 112Q50 90 82 112L88 200Z"/><rect x="37" y="150" width="26" height="9" rx="3" fill="#888" stroke="none"/>',
+Sarhento:'<circle cx="50" cy="48" r="18"/><path d="M28 38Q50 6 72 38L84 42L16 42Z"/><path d="M6 200L10 116Q50 88 90 116L94 200Z"/><circle cx="68" cy="132" r="5" fill="#e0c050" stroke="none"/>',
+Jason:'<circle cx="50" cy="44" r="17"/><path d="M26 200L32 112Q50 94 68 112L74 200Z"/><rect x="38" y="126" width="24" height="18" fill="#ddd" stroke="none"/><text x="50" y="140" fill="#000" font-size="14" text-anchor="middle" stroke="none">?</text>'};
+function drawCast(a){$("cast").innerHTML=a.map(n=>'<div class="fg'+(n==="Jason"?" ghost":"")+'" data-n="'+n+'"><svg viewBox="0 0 100 200" style="--c:'+COL[n]+'">'+SH[n]+'</svg><span>'+n+'</span></div>').join("")}
+function speak(sp){document.querySelectorAll(".fg").forEach(e=>e.classList.toggle("on",e.dataset.n===sp))}
+const st={i:0,l:0,u:0,j:0,c:0,mem:[]};
+let tm=null,busy=false,typing=null,full="",waiting=null;
+const txt=$("txt");
+function note(m,d){const n=$("note");n.textContent=m;n.classList.add("on");setTimeout(()=>n.classList.remove("on"),d||2600)}
+function say(sp,t,cb){
+ clearInterval(typing);$("spk").textContent=sp;speak(sp);full=t;txt.textContent="";let k=0;$("hint").textContent="";
+ typing=setInterval(()=>{k++;txt.textContent=full.slice(0,k);if(k>=full.length){clearInterval(typing);typing=null;$("hint").textContent=cb?"▸ pindutin para magpatuloy":"";waiting=cb||null}},22);
+ waiting=cb||null;
+}
+function skip(){
+ if(typing){clearInterval(typing);typing=null;txt.textContent=full;$("hint").textContent=waiting?"▸ pindutin para magpatuloy":""}
+ else if(waiting){const w=waiting;waiting=null;w()}
+}
+txt.onclick=skip;
+document.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){if($("cover").style.display!=="none")return;skip()}
+ if(["1","2","3","4"].includes(e.key)){const b=$("ch").children[+e.key-1];if(b&&!b.disabled)b.click()}});
+function scene(){
+ const s=S[st.i];st.l=0;$("stage").className="s"+s.bg;$("place").textContent=s.place;$("chap").textContent=(st.i+1)+" / "+S.length;drawCast(s.cast);$("ch").innerHTML="";$("bar").style.display="none";
+ next();
+}
+function next(){
+ const s=S[st.i];
+ if(st.l<s.lines.length){const [sp,t]=s.lines[st.l++];say(sp,t,next)}
+ else{say("",s.prompt,null);setTimeout(choices,s.prompt.length*22+250)}
+}
+function choices(){
+ const s=S[st.i];busy=false;const ch=$("ch");ch.innerHTML="";
+ s.ch.forEach((c,n)=>{const b=document.createElement("button");b.textContent=(n+1)+". "+c.t;b.onclick=()=>pick(c,b);ch.appendChild(b)});
+ const bar=$("bar"),f=$("fill");bar.style.display="block";bar.className="";
+ f.style.transition="none";f.style.transform="scaleX(1)";f.offsetWidth;f.style.transition="transform "+TIME+"ms linear";f.style.transform="scaleX(0)";
+ const hot=setTimeout(()=>bar.classList.add("hot"),TIME-3000);
+ tm={t:setTimeout(()=>pick(s.to,null),TIME),hot};
+}
+function pick(c,btn){
+ if(busy)return;busy=true;clearTimeout(tm.t);clearTimeout(tm.hot);
+ const f=$("fill");f.style.transition="none";f.style.transform=getComputedStyle(f).transform;
+ [...$("ch").children].forEach(b=>b.disabled=true);if(btn)btn.classList.add("pick");
+ for(const k in c.fx)st[k]+=c.fx[k];
+ st.mem.push(c.rem);note(c.rem===S[st.i].to.rem?"Natahimik ka…":c.rem);
+ setTimeout(()=>{$("ch").innerHTML="";$("bar").style.display="none";
+  say(c.r[0],c.r[1],()=>{st.i++;st.i<S.length?scene():end()})},900);
+}
+function m(label,v){const p=Math.max(5,Math.min(100,50+v*9));return `<div>${label}</div><div class="t"><i style="width:${p}%"></i></div>`}
+const E=[
+["","Sa NBI, isang bangkay ang natagpuan sa tabi ng basurahan. Walang ID. Walang pangalan.","Walang ID: ang pagyurak sa dignidad ng tao",["Jason"]],
+["","Labimpitong saksak. Bakas ng matinding pagpapahirap. Si Jason, isang ordinaryong binata, ay itinapon na parang basura.","Basura: ang halaga ng buhay sa ilalim ng salvaging"],
+["","Ayon sa logbook, pinalaya siya. May pirma. May petsa. Malinis na papel para sa maruming kamay.","Logbook at release paper: paimbabaw na legalidad"],
+["Amanda","Noon, akala namin, ang karahasan ay nangyayari lamang sa iba: sa mga aktibista, sa mga sumigaw sa lansangan. Hindi sa amin. Hindi sa isang tahimik na pamilya.",null,["Amanda","Julian"]],
+["Amanda","Ngayon alam na namin. Sa ilalim ng Batas Militar, walang ligtas. Kahit ang isang anak na walang ginawang mali.","Walang Katapusang Dilim: takot at karahasan ng Batas Militar"],
+["Julian","(Hindi na siya ang matigas na padre de pamilya. Isa na lamang siyang amang nawalan ng anak.)","Pagluha ni Julian: bumagsak ang patriyarkal na kayabangan"],
+["Amanda","Nagising kami, ngunit may kapalit ang paggising. Si Jason.",null,["Jason","Amanda","Julian"]]];
+function epi(k){if(k>=E.length)return finale();const [sp,t,sym,ca]=E[k];if(ca)drawCast(ca);say(sp,t,()=>epi(k+1));if(sym)note(sym,4500)}
+function end(){
+ $("ch").innerHTML="";$("bar").style.display="none";$("stage").className="s5";$("place").textContent="Epilogo · Ang Pamilya Bartolome";$("chap").textContent="";epi(0);
+}
+function finale(){
+ $("spk").textContent="";$("hint").textContent="";txt.textContent="";
+ const T=["Ang Presyo ng Pagiging Kampante","Anuman ang pinili mo ngayong gabi, hindi na maibabalik si Jason. Ang kapahamakan ay hindi nagsimula sa hatinggabi. Nagsimula ito noong pinili ng pamilya Bartolome na manatiling kampante at ipagpalagay na hindi sila aabutin ng karahasan ng Batas Militar, dahil ordinaryong pamilya lamang sila. Huli na nang malaman nila ang tunay na halaga ng pananahimik."];
+ const c=$("cover");c.innerHTML=`<div class="big">KATAPUSAN</div><h1 style="font-size:clamp(26px,5vw,42px)">${T[0]}</h1><p>${T[1]}</p>
+ <div class="meter"><div>Ang mga pasya mo ngayong gabi:</div><div style="margin-top:6px;line-height:1.5">${st.mem.map(x=>"• "+x).join("<br>")}</div><div style="margin-top:8px;color:var(--acc)">Iisa pa rin ang dulo.</div></div>
+ <p style="font-size:13px;font-style:italic">Si Jason ang mukha ng maraming biktima ng Batas Militar: ordinaryong tao na ginawang basura ng sistemang walang pananagutan.<br><br>Aral: Mapanganib ang pagiging kampante. Ang pananahimik at pagiging walang pakialam sa harap ng kawalang-katarungan ay may kapalit na buhay.</p>
+ <button class="btn" id="again">Laruin muli</button>`;c.style.display="flex";
+ $("again").onclick=()=>{Object.assign(st,{i:0,l:0,u:0,j:0,c:0,mem:[]});c.style.display="none";scene()};
+}
+$("start").onclick=()=>{$("cover").style.display="none";scene()};
+</script></body></html>
